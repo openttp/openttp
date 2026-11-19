@@ -34,6 +34,8 @@
 #                Prepend 'ottp.' to 'Debug' statements
 # 2025-10-01 ELM Changed default directories to 'log' and 'var'
 # 2026-11-03 ELM Made changes required to work with new TICC firmware
+# 2026-11-19 ELM Increased serial port timeout new TICC firmware takes longer
+#                to provide an initial response.
 #
 
 # WARNING!!!!
@@ -62,8 +64,8 @@ try:
 except ImportError:
 	sys.exit('ERROR: Must install ottplib\n eg openttp/software/system/installsys.py -i ottplib')
 
-VERSION = "0.3.2"
-AUTHORS = "Michael Wouters"
+VERSION = "0.3.3"
+AUTHORS = "Michael Wouters, Louis Marais"
 
 # Time stamp formats
 TS_UNIX = 0
@@ -186,7 +188,7 @@ signal.signal(signal.SIGHUP,SignalHandler) # not usually run with a controlling 
 ottp.Debug("Opening " + port)
 
 try:
-	ser = serial.Serial(port,115200,timeout=2)
+	ser = serial.Serial(port,115200,timeout=5) # was 2 seconds, new firmware takes longer for initial response
 except:
 	print("Error on device" + port)
 	ottp.RemoveProcessLock(lockFile)
